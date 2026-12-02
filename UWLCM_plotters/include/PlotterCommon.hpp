@@ -110,7 +110,8 @@ class PlotterCommon
       h5d.read(map_prof["p_e"].data(), H5::PredType::NATIVE_FLOAT);
 
       // read SGS mixing length profile
-      h5load(file + "/const.h5", "mix_len");
+      try { h5load(file + "/const.h5", "sgs_eddy_size"); }
+      catch(...) { h5load(file + "/const.h5", "mix_len"); } // outputs from before sgs_eddy_size was introduced
       h5s.getSimpleExtentDims(&n, NULL);
       map_prof.emplace("mix_len", arr_prof_t(n));
       h5d.read(map_prof["mix_len"].data(), H5::PredType::NATIVE_FLOAT);
